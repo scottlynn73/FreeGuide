@@ -7,7 +7,6 @@
     "itvx":     { "name": "ITVX",        "label": "itvx|itv hub",    "packages": ["air.ITVMobilePlayer"] },
     "channel4": { "name": "Channel 4",   "label": "channel 4|all 4", "packages": ["com.channel4.ondemand"] },
     "my5":      { "name": "My5",         "label": "^my5$|^5$|channel 5", "packages": ["com.channel5.my5", "com.mobileiq.demand5"] },
-    "u":        { "name": "U",           "label": "^u$|uktv",        "packages": ["uk.co.uktv.dave"] },
     "stv":      { "name": "STV Player",  "label": "stv",             "packages": ["tv.stv.android.player"] }
   },
 
@@ -40,11 +39,6 @@
     { "match": "^5STAR", "app": "my5", "live": "intent:#Intent;component=com.mobileiq.demand5/com.channel5.my5.tv.ui.liveplayer.view.LivePlayerActivity;S.channel_id=C6;end" },
     { "match": "^5USA", "app": "my5", "live": "intent:#Intent;component=com.mobileiq.demand5/com.channel5.my5.tv.ui.liveplayer.view.LivePlayerActivity;S.channel_id=C7;end" },
     { "match": "^5ACTION", "app": "my5", "live": "intent:#Intent;component=com.mobileiq.demand5/com.channel5.my5.tv.ui.liveplayer.view.LivePlayerActivity;S.channel_id=C0;end" },
-    { "match": "^5SELECT", "app": "my5", "live": "intent:#Intent;component=com.mobileiq.demand5/com.channel5.my5.tv.ui.liveplayer.view.LivePlayerActivity;S.channel_id=C8;end" },
-    { "match": "^U&Dave$", "app": "u", "live": "https://ctv-amazonfire.uktv.co.uk/channel/dave?brand=amazon&model=firetv&variant=default" },
-    { "match": "^U&Drama", "app": "u", "live": "https://ctv-amazonfire.uktv.co.uk/channel/drama?brand=amazon&model=firetv&variant=default" },
-    { "match": "^U&W$", "app": "u", "live": "https://ctv-amazonfire.uktv.co.uk/channel/w?brand=amazon&model=firetv&variant=default" },
-    { "match": "^U&Yesterday", "app": "u", "live": "https://ctv-amazonfire.uktv.co.uk/channel/yesterday?brand=amazon&model=firetv&variant=default" },
-    { "match": "^U&", "app": "u", "live": "" }
+    { "match": "^5SELECT", "app": "my5", "live": "intent:#Intent;component=com.mobileiq.demand5/com.channel5.my5.tv.ui.liveplayer.view.LivePlayerActivity;S.channel_id=C8;end" }
   ]
 }

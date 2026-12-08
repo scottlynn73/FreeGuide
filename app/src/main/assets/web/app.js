@@ -23,10 +23,10 @@ function load(start) {
   return fetch('api/tv-guide?nid=' + cfg.nid + '&start=' + start).then(function (r) { return r.json(); }).then(function (j) {
     j.data.programs.forEach(function (p) {
       var ch = chans.find(function (c) { return c.id === p.service_id; });
-      if (!ch) {
-        ch = { id: p.service_id, name: p.title, ev: [],
-               map: /\+1/.test(p.title) ? null // +1 channels can't be played live
-                    : cfg.channels.find(function (c) { return new RegExp(c.match, 'i').test(p.title); }) };
+      if (!ch) { // only channels we can play live (+1 channels can't be)
+        var map = !/\+1/.test(p.title) && cfg.channels.find(function (c) { return new RegExp(c.match, 'i').test(p.title); });
+        if (!map) return;
+        ch = { id: p.service_id, name: p.title, ev: [], map: map };
         chans.push(ch);
       }
       (p.events || []).forEach(function (e) {
@@ -58,7 +58,6 @@ function play() {
   if (!ev) return;
   if (gone(ev)) { pi = idxAt(ci, now); render(); return toast('That show has finished'); }
   if (ev.s > now) return toast('Starts at ' + hm(ev.s));
-  if (!ch.map) return toast('No player set for ' + ch.name);
   var url = ch.map.live || '';
   var pkg = resolveApp(ch.map.app);
   if (!pkg) return toast(cfg.apps[ch.map.app].name + ' is not installed');
@@ -87,7 +86,7 @@ function render() {
 
   h = now > viewStart && now < vEnd ? '<div id="nowline" style="left:' + x(now) + 'px"></div>' : '';
   chans.slice(row0, row0 + n).forEach(function (c, r) {
-    h += '<div class="row"><div class="ch' + (c.map ? '' : ' none') + '">' + c.name + '</div>';
+    h += '<div class="row"><div class="ch">' + c.name + '</div>';
     c.ev.forEach(function (e, i) {
       if (e.e <= viewStart || e.s >= vEnd) return;
       var l = Math.max(x(e.s), CH_W), w = Math.min(x(e.e), CH_W + winMs() / MIN * PX_MIN) - l;

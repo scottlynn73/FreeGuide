@@ -2,7 +2,7 @@
 
 Freeview TV guide for Android TV (Xiaomi Mi Box) and Fire TV. Pick a programme:
 
-- **Live now** → opens the broadcaster's app on that channel (iPlayer, ITVX, Channel 4, My5, U, STV)
+- **Live now** → opens the broadcaster's app on that channel (iPlayer, ITVX, Channel 4, My5, STV)
 - **Finished** → greyed out, can't be selected
 - **Upcoming** → shows the start time
 
@@ -23,7 +23,7 @@ Or locally: open in Android Studio → Run, or `gradle assembleDebug`.
 ## Config — `app/src/main/assets/web/config.json`
 - `nid`: Freeview region (64257 = London). Find yours by opening freeview.co.uk TV guide with browser dev tools → Network → `tv-guide?nid=…`.
 - `apps`: player apps are found by package name, else by app label regex, so they work on both platforms.
-- `channels`: channel-name regex → app + live deep link. Channels without a match show greyed out.
+- `channels`: channel-name regex → app + live deep link. Only matching channels are listed (+1 channels never are).
 
 ## Remote
 Arrows move, OK plays, Page Up/Down jumps a screen, Back exits.
