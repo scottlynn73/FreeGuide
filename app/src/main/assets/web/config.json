@@ -3,12 +3,12 @@
   "nid": 64257,
 
   "apps": {
-    "iplayer":  { "name": "BBC iPlayer", "label": "iplayer",         "packages": ["bbc.iplayer.android"] },
+    "iplayer":  { "name": "BBC iPlayer", "label": "iplayer",         "packages": ["bbc.iplayer.android", "uk.co.bbc.iplayer"] },
     "itvx":     { "name": "ITVX",        "label": "itvx|itv hub",    "packages": ["air.ITVMobilePlayer"] },
     "channel4": { "name": "Channel 4",   "label": "channel 4|all 4", "packages": ["com.channel4.ondemand"] },
-    "my5":      { "name": "My5",         "label": "^my5$|^5$|channel 5", "packages": [] },
-    "u":        { "name": "U",           "label": "^u$|uktv",        "packages": [] },
-    "stv":      { "name": "STV Player",  "label": "stv",             "packages": [] }
+    "my5":      { "name": "My5",         "label": "^my5$|^5$|channel 5", "packages": ["com.channel5.my5", "com.mobileiq.demand5"] },
+    "u":        { "name": "U",           "label": "^u$|uktv",        "packages": ["uk.co.uktv.dave"] },
+    "stv":      { "name": "STV Player",  "label": "stv",             "packages": ["tv.stv.android.player"] }
   },
 
   "channels": [
