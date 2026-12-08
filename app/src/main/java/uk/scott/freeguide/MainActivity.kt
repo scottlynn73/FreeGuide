@@ -69,12 +69,17 @@ class MainActivity : Activity() {
             return out.toString()
         }
 
-        /** Try a deep link into pkg, else just open the app. Returns "" on success, else an error. */
+        /** Try a deep link into pkg (plain URL, or "intent:" URI to target a component), else just open the app. Returns "" on success, else an error. */
         @JavascriptInterface
         fun launch(pkg: String, url: String): String {
             val pm = packageManager
+            val deepLink = when {
+                url.isEmpty() -> null
+                url.startsWith("intent:") -> runCatching { Intent.parseUri(url, Intent.URI_INTENT_SCHEME) }.getOrNull()
+                else -> Intent(Intent.ACTION_VIEW, Uri.parse(url)).setPackage(pkg)
+            }
             val tries = listOfNotNull(
-                url.takeIf { it.isNotEmpty() }?.let { Intent(Intent.ACTION_VIEW, Uri.parse(it)).setPackage(pkg) },
+                deepLink,
                 pm.getLeanbackLaunchIntentForPackage(pkg) ?: pm.getLaunchIntentForPackage(pkg),
             )
             for (i in tries) try {
