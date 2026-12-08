@@ -13,7 +13,7 @@
   "channels": [
     { "match": "^BBC ONE",        "app": "iplayer", "live": "intent://www.live.bbctvapps.co.uk/tap/telly/iplayer/playback/bbc_one_london?guidance=false&vpid=bbc_one_london&streamType=simulcast#Intent;scheme=https;component=uk.co.bbc.iplayer/uk.co.bbc.MainActivity;end" },
     { "match": "^BBC TWO",        "app": "iplayer", "live": "intent://www.live.bbctvapps.co.uk/tap/telly/iplayer/playback/bbc_two_england?guidance=false&vpid=bbc_two_england&streamType=simulcast#Intent;scheme=https;component=uk.co.bbc.iplayer/uk.co.bbc.MainActivity;end" },
-    { "match": "^BBC THREE",      "app": "iplayer", "live": "intent://www.live.bbctvapps.co.uk/tap/telly/iplayer/playback/bbc_three?guidance=false&vpid=bbc_three&streamType=simulcast#Intent;scheme=https;component=uk.co.bbc.iplayer/uk.co.bbc.MainActivity;end" },
+    { "match": "^BBC THREE( HD)?$",      "app": "iplayer", "live": "intent://www.live.bbctvapps.co.uk/tap/telly/iplayer/playback/bbc_three?guidance=false&vpid=bbc_three&streamType=simulcast#Intent;scheme=https;component=uk.co.bbc.iplayer/uk.co.bbc.MainActivity;end" },
     { "match": "^BBC FOUR",       "app": "iplayer", "live": "intent://www.live.bbctvapps.co.uk/tap/telly/iplayer/playback/bbc_four?guidance=false&vpid=bbc_four&streamType=simulcast#Intent;scheme=https;component=uk.co.bbc.iplayer/uk.co.bbc.MainActivity;end" },
     { "match": "^BBC NEWS",       "app": "iplayer", "live": "intent://www.live.bbctvapps.co.uk/tap/telly/iplayer/playback/bbc_news24?guidance=false&vpid=bbc_news24&streamType=simulcast#Intent;scheme=https;component=uk.co.bbc.iplayer/uk.co.bbc.MainActivity;end" },
     { "match": "^BBC Parliament", "app": "iplayer", "live": "intent://www.live.bbctvapps.co.uk/tap/telly/iplayer/playback/bbc_parliament?guidance=false&vpid=bbc_parliament&streamType=simulcast#Intent;scheme=https;component=uk.co.bbc.iplayer/uk.co.bbc.MainActivity;end" },
@@ -30,7 +30,7 @@
     { "match": "^ITV Quiz","app": "itvx", "live": "https://app.10ft.itv.com/amazonfiretv/?major=3&simulcast=itvbe" },
 
     { "match": "^Channel 4",      "app": "channel4", "live": "channel4://www.channel4.com/now/C4" },
-    { "match": "^E4",             "app": "channel4", "live": "channel4://www.channel4.com/now/E4" },
+    { "match": "^E4( HD)?$",             "app": "channel4", "live": "channel4://www.channel4.com/now/E4" },
     { "match": "^More4",          "app": "channel4", "live": "channel4://www.channel4.com/now/M4" },
     { "match": "^Film4",          "app": "channel4", "live": "channel4://www.channel4.com/now/F4" },
     { "match": "^4seven",         "app": "channel4", "live": "channel4://www.channel4.com/now/4S" },
