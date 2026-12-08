@@ -1,0 +1,46 @@
+{
+  "guideApi": "https://www.freeview.co.uk/api/tv-guide",
+  "nid": 64257,
+
+  "apps": {
+    "iplayer":  { "name": "BBC iPlayer", "label": "iplayer",         "packages": ["bbc.iplayer.android"] },
+    "itvx":     { "name": "ITVX",        "label": "itvx|itv hub",    "packages": ["air.ITVMobilePlayer"] },
+    "channel4": { "name": "Channel 4",   "label": "channel 4|all 4", "packages": ["com.channel4.ondemand"] },
+    "my5":      { "name": "My5",         "label": "^my5$|^5$|channel 5", "packages": [] },
+    "u":        { "name": "U",           "label": "^u$|uktv",        "packages": [] },
+    "stv":      { "name": "STV Player",  "label": "stv",             "packages": [] }
+  },
+
+  "channels": [
+    { "match": "^BBC ONE",        "app": "iplayer", "live": "https://www.bbc.co.uk/iplayer/live/bbcone" },
+    { "match": "^BBC TWO",        "app": "iplayer", "live": "https://www.bbc.co.uk/iplayer/live/bbctwo" },
+    { "match": "^BBC THREE",      "app": "iplayer", "live": "https://www.bbc.co.uk/iplayer/live/bbcthree" },
+    { "match": "^BBC FOUR",       "app": "iplayer", "live": "https://www.bbc.co.uk/iplayer/live/bbcfour" },
+    { "match": "^BBC NEWS",       "app": "iplayer", "live": "https://www.bbc.co.uk/iplayer/live/bbcnews" },
+    { "match": "^BBC Parliament", "app": "iplayer", "live": "https://www.bbc.co.uk/iplayer/live/bbcparliament" },
+    { "match": "^BBC Scotland",   "app": "iplayer", "live": "https://www.bbc.co.uk/iplayer/live/bbcscotland" },
+    { "match": "^BBC ALBA",       "app": "iplayer", "live": "https://www.bbc.co.uk/iplayer/live/bbcalba" },
+    { "match": "^CBBC",           "app": "iplayer", "live": "https://www.bbc.co.uk/iplayer/live/cbbc" },
+    { "match": "^CBeebies",       "app": "iplayer", "live": "https://www.bbc.co.uk/iplayer/live/cbeebies" },
+
+    { "match": "^ITV1",      "app": "itvx", "live": "https://www.itv.com/watch?channel=itv" },
+    { "match": "^STV",           "app": "stv",  "live": "" },
+    { "match": "^ITV2",           "app": "itvx", "live": "https://www.itv.com/watch?channel=itv2" },
+    { "match": "^ITV3",           "app": "itvx", "live": "https://www.itv.com/watch?channel=itv3" },
+    { "match": "^ITV4",           "app": "itvx", "live": "https://www.itv.com/watch?channel=itv4" },
+    { "match": "^ITV Quiz|^ITVBe","app": "itvx", "live": "" },
+
+    { "match": "^Channel 4",      "app": "channel4", "live": "https://www.channel4.com/now/C4" },
+    { "match": "^E4",             "app": "channel4", "live": "https://www.channel4.com/now/E4" },
+    { "match": "^More4",          "app": "channel4", "live": "https://www.channel4.com/now/M4" },
+    { "match": "^Film4",          "app": "channel4", "live": "https://www.channel4.com/now/F4" },
+    { "match": "^4seven",         "app": "channel4", "live": "https://www.channel4.com/now/4S" },
+
+    { "match": "^5$|^5 HD|^5STAR|^5USA|^5ACTION|^5SELECT", "app": "my5", "live": "" },
+    { "match": "^U&|^Dave|^Drama|^W$|^Yesterday",          "app": "u",   "live": "" }
+  ],
+
+  "catchup": [
+    { "match": "urn:bbc:iplayer:episode:(\\w+)", "url": "https://www.bbc.co.uk/iplayer/episode/$1" }
+  ]
+}
