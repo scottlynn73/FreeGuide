@@ -36,7 +36,11 @@
     { "match": "^Film4",          "app": "channel4", "live": "channel4://www.channel4.com/now/F4" },
     { "match": "^4seven",         "app": "channel4", "live": "channel4://www.channel4.com/now/4S" },
 
-    { "match": "^5$|^5 HD|^5STAR|^5USA|^5ACTION|^5SELECT", "app": "my5", "live": "" },
+    { "match": "^5$|^5 HD", "app": "my5", "live": "intent:#Intent;component=com.mobileiq.demand5/com.channel5.my5.tv.ui.liveplayer.view.LivePlayerActivity;S.channel_id=C5;end" },
+    { "match": "^5STAR", "app": "my5", "live": "intent:#Intent;component=com.mobileiq.demand5/com.channel5.my5.tv.ui.liveplayer.view.LivePlayerActivity;S.channel_id=C6;end" },
+    { "match": "^5USA", "app": "my5", "live": "intent:#Intent;component=com.mobileiq.demand5/com.channel5.my5.tv.ui.liveplayer.view.LivePlayerActivity;S.channel_id=C7;end" },
+    { "match": "^5ACTION", "app": "my5", "live": "intent:#Intent;component=com.mobileiq.demand5/com.channel5.my5.tv.ui.liveplayer.view.LivePlayerActivity;S.channel_id=C0;end" },
+    { "match": "^5SELECT", "app": "my5", "live": "intent:#Intent;component=com.mobileiq.demand5/com.channel5.my5.tv.ui.liveplayer.view.LivePlayerActivity;S.channel_id=C8;end" },
     { "match": "^U&|^Dave|^Drama|^W$|^Yesterday",          "app": "u",   "live": "" }
   ]
 }
