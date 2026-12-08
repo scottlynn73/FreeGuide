@@ -1,6 +1,6 @@
 {
   "guideApi": "https://www.freeview.co.uk/api/tv-guide",
-  "nid": 64257,
+  "nid": 64400,
 
   "apps": {
     "iplayer":  { "name": "BBC iPlayer", "label": "iplayer",         "packages": ["bbc.iplayer.android", "uk.co.bbc.iplayer"] },
@@ -11,7 +11,7 @@
   },
 
   "channels": [
-    { "match": "^BBC ONE",        "app": "iplayer", "live": "intent://www.live.bbctvapps.co.uk/tap/telly/iplayer/playback/bbc_one_london?guidance=false&vpid=bbc_one_london&streamType=simulcast#Intent;scheme=https;component=uk.co.bbc.iplayer/uk.co.bbc.MainActivity;end" },
+    { "match": "^BBC ONE",        "app": "iplayer", "live": "intent://www.live.bbctvapps.co.uk/tap/telly/iplayer/playback/bbc_one_scotland?guidance=false&vpid=bbc_one_scotland&streamType=simulcast#Intent;scheme=https;component=uk.co.bbc.iplayer/uk.co.bbc.MainActivity;end" },
     { "match": "^BBC TWO",        "app": "iplayer", "live": "intent://www.live.bbctvapps.co.uk/tap/telly/iplayer/playback/bbc_two_england?guidance=false&vpid=bbc_two_england&streamType=simulcast#Intent;scheme=https;component=uk.co.bbc.iplayer/uk.co.bbc.MainActivity;end" },
     { "match": "^BBC THREE( HD)?$",      "app": "iplayer", "live": "intent://www.live.bbctvapps.co.uk/tap/telly/iplayer/playback/bbc_three?guidance=false&vpid=bbc_three&streamType=simulcast#Intent;scheme=https;component=uk.co.bbc.iplayer/uk.co.bbc.MainActivity;end" },
     { "match": "^BBC FOUR",       "app": "iplayer", "live": "intent://www.live.bbctvapps.co.uk/tap/telly/iplayer/playback/bbc_four?guidance=false&vpid=bbc_four&streamType=simulcast#Intent;scheme=https;component=uk.co.bbc.iplayer/uk.co.bbc.MainActivity;end" },
