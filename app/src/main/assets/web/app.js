@@ -25,7 +25,8 @@ function load(start) {
       var ch = chans.find(function (c) { return c.id === p.service_id; });
       if (!ch) {
         ch = { id: p.service_id, name: p.title, ev: [],
-               map: cfg.channels.find(function (c) { return new RegExp(c.match, 'i').test(p.title); }) };
+               map: /\+1/.test(p.title) ? null // +1 channels can't be played live
+                    : cfg.channels.find(function (c) { return new RegExp(c.match, 'i').test(p.title); }) };
         chans.push(ch);
       }
       (p.events || []).forEach(function (e) {

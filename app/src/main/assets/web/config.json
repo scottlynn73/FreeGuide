@@ -23,12 +23,12 @@
     { "match": "^CBBC",           "app": "iplayer", "live": "intent://www.live.bbctvapps.co.uk/tap/telly/iplayer/playback/cbbc?guidance=false&vpid=cbbc&streamType=simulcast#Intent;scheme=https;component=uk.co.bbc.iplayer/uk.co.bbc.MainActivity;end" },
     { "match": "^CBeebies",       "app": "iplayer", "live": "intent://www.live.bbctvapps.co.uk/tap/telly/iplayer/playback/cbeebies?guidance=false&vpid=cbeebies&streamType=simulcast#Intent;scheme=https;component=uk.co.bbc.iplayer/uk.co.bbc.MainActivity;end" },
 
-    { "match": "^ITV1",      "app": "itvx", "live": "https://www.itv.com/watch?channel=itv" },
+    { "match": "^ITV1",      "app": "itvx", "live": "https://app.10ft.itv.com/amazonfiretv/?major=3&simulcast=itv" },
     { "match": "^STV",           "app": "stv",  "live": "" },
-    { "match": "^ITV2",           "app": "itvx", "live": "https://www.itv.com/watch?channel=itv2" },
-    { "match": "^ITV3",           "app": "itvx", "live": "https://www.itv.com/watch?channel=itv3" },
-    { "match": "^ITV4",           "app": "itvx", "live": "https://www.itv.com/watch?channel=itv4" },
-    { "match": "^ITV Quiz|^ITVBe","app": "itvx", "live": "" },
+    { "match": "^ITV2",           "app": "itvx", "live": "https://app.10ft.itv.com/amazonfiretv/?major=3&simulcast=itv2" },
+    { "match": "^ITV3",           "app": "itvx", "live": "https://app.10ft.itv.com/amazonfiretv/?major=3&simulcast=itv3" },
+    { "match": "^ITV4",           "app": "itvx", "live": "https://app.10ft.itv.com/amazonfiretv/?major=3&simulcast=itv4" },
+    { "match": "^ITV Quiz","app": "itvx", "live": "https://app.10ft.itv.com/amazonfiretv/?major=3&simulcast=itvbe" },
 
     { "match": "^Channel 4",      "app": "channel4", "live": "channel4://www.channel4.com/now/C4" },
     { "match": "^E4",             "app": "channel4", "live": "channel4://www.channel4.com/now/E4" },
