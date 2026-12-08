@@ -4,6 +4,7 @@ var cfg, apps = [], chans = [], loadedTo = 0, viewStart, anchor, ci = 0, pi = 0,
 
 var $ = function (id) { return document.getElementById(id); };
 var floor30 = function (t) { return Math.floor(t / HALF) * HALF; };
+var gone = function (e) { return e.e <= Date.now() && !e.od; }; // finished, no catch-up
 var hm = function (t) { return new Date(t).toTimeString().slice(0, 5); };
 var winMs = function () { return (innerWidth - 48 - CH_W) / PX_MIN * MIN; };
 var rows = function () { return Math.floor((innerHeight - 32 - 130 - 22) / ROW_H); };
@@ -63,6 +64,7 @@ function catchup(od) {
 function play() {
   var ch = chans[ci], ev = ch.ev[pi], now = Date.now(), url;
   if (!ev) return;
+  if (gone(ev)) { pi = idxAt(ci, now); render(); return toast('That show has finished'); }
   if (ev.s > now) return toast('Starts at ' + hm(ev.s));
   if (!ch.map) return toast('No player set for ' + ch.name);
   if (ev.e > now) url = ch.map.live || '';
@@ -99,7 +101,7 @@ function render() {
     c.ev.forEach(function (e, i) {
       if (e.e <= viewStart || e.s >= vEnd) return;
       var l = Math.max(x(e.s), CH_W), w = Math.min(x(e.e), CH_W + winMs() / MIN * PX_MIN) - l;
-      var cls = 'ev' + (row0 + r === ci && i === pi ? ' sel' : '') + (e.s <= now && e.e > now ? ' now' : '');
+      var cls = 'ev' + (row0 + r === ci && i === pi ? ' sel' : '') + (e.s <= now && e.e > now ? ' now' : '') + (gone(e) ? ' past' : '');
       h += '<div class="' + cls + '" data-c="' + (row0 + r) + '" data-i="' + i + '" style="left:' + l + 'px;width:' + w + 'px">' + e.t + '</div>';
     });
     h += '</div>';
@@ -112,8 +114,10 @@ function move(dc, dp) {
   if (dc) {
     ci = Math.max(0, Math.min(chans.length - 1, ci + dc));
     pi = idxAt(ci, anchor);
+    if (gone(chans[ci].ev[pi])) pi = idxAt(ci, Date.now());
   } else {
     var ev = chans[ci].ev;
+    if (dp < 0 && pi > 0 && gone(ev[pi - 1])) return;
     if (dp > 0 && pi === ev.length - 1) { // past loaded data: fetch next day
       busy = true;
       return load(loadedTo / 1000).then(function () { busy = false; move(0, 1); });
@@ -148,5 +152,5 @@ fetch('config.json').then(function (r) { return r.json(); }).then(function (c) {
   viewStart = floor30(anchor);
   ci = 0; pi = idxAt(0, anchor);
   render();
-  setInterval(render, MIN);
+  setInterval(function () { if (gone(chans[ci].ev[pi])) pi = idxAt(ci, Date.now()); render(); }, MIN);
 }).catch(function (e) { toast('Guide failed to load: ' + e); });
