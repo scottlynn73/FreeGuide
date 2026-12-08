@@ -4,7 +4,7 @@ var cfg, apps = [], chans = [], loadedTo = 0, viewStart, anchor, ci = 0, pi = 0,
 
 var $ = function (id) { return document.getElementById(id); };
 var floor30 = function (t) { return Math.floor(t / HALF) * HALF; };
-var gone = function (e) { return e.e <= Date.now() && !e.od; }; // finished, no catch-up
+var gone = function (e) { return e.e <= Date.now(); }; // finished
 var hm = function (t) { return new Date(t).toTimeString().slice(0, 5); };
 var winMs = function () { return (innerWidth - 48 - CH_W) / PX_MIN * MIN; };
 var rows = function () { return Math.floor((innerHeight - 32 - 130 - 22) / ROW_H); };
@@ -32,7 +32,7 @@ function load(start) {
         var s = parseT(e.start_time);
         if (ch.ev.some(function (x) { return x.s === s; })) return;
         ch.ev.push({ s: s, e: s + dur(e.duration), t: e.main_title, sub: e.secondary_title || '',
-                     img: e.image_url || e.fallback_image_url, od: e.on_demand });
+                     img: e.image_url || e.fallback_image_url });
       });
       ch.ev.sort(function (a, b) { return a.s - b.s; });
     });
@@ -52,24 +52,13 @@ function resolveApp(key) {
   return hit && hit.pkg;
 }
 
-function catchup(od) {
-  var link = (od && od.player_links && od.player_links.tv && od.player_links.tv.program_url) || '';
-  for (var i = 0; i < cfg.catchup.length; i++) {
-    var m = new RegExp(cfg.catchup[i].match).exec(link);
-    if (m) return cfg.catchup[i].url.replace('$1', m[1]);
-  }
-  return '';
-}
-
 function play() {
-  var ch = chans[ci], ev = ch.ev[pi], now = Date.now(), url;
+  var ch = chans[ci], ev = ch.ev[pi], now = Date.now();
   if (!ev) return;
   if (gone(ev)) { pi = idxAt(ci, now); render(); return toast('That show has finished'); }
   if (ev.s > now) return toast('Starts at ' + hm(ev.s));
   if (!ch.map) return toast('No player set for ' + ch.name);
-  if (ev.e > now) url = ch.map.live || '';
-  else if (ev.od) url = catchup(ev.od);
-  else return toast('Not available on demand');
+  var url = ch.map.live || '';
   var pkg = resolveApp(ch.map.app);
   if (!pkg) return toast(cfg.apps[ch.map.app].name + ' is not installed');
   if (!window.Android) return toast('Would open ' + pkg + ' ' + url);
@@ -84,7 +73,7 @@ function render() {
 
   if (ev) {
     var badge = ev.s <= now && ev.e > now ? '<span class="badge live">LIVE</span>'
-              : ev.e <= now ? (ev.od ? '<span class="badge od">CATCH UP</span>' : '')
+              : ev.e <= now ? ''
               : '<span class="badge soon">UPCOMING</span>';
     $('info').innerHTML = (ev.img ? '<img src="' + ev.img + '">' : '') +
       '<div><p>' + ch.name + '</p><h1>' + ev.t + '</h1><p>' + ev.sub + '</p><p>' +

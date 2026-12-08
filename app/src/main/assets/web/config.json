@@ -38,9 +38,5 @@
 
     { "match": "^5$|^5 HD|^5STAR|^5USA|^5ACTION|^5SELECT", "app": "my5", "live": "" },
     { "match": "^U&|^Dave|^Drama|^W$|^Yesterday",          "app": "u",   "live": "" }
-  ],
-
-  "catchup": [
-    { "match": "urn:bbc:iplayer:episode:(\\w+)", "url": "https://www.bbc.co.uk/iplayer/episode/$1" }
   ]
 }
